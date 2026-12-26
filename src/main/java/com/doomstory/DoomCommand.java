@@ -20,12 +20,13 @@ public class DoomCommand {
                 .requires(s -> s.hasPermission(2))
                 .then(Commands.literal("build").executes(c -> build(c.getSource())))
                 .then(Commands.literal("save").executes(c -> save(c.getSource())))
+                .then(Commands.literal("play").executes(c -> scene(c.getSource(), 1, true)))
                 .then(Commands.literal("scene")
-                        .then(Commands.argument("number", IntegerArgumentType.integer(1))
-                                .executes(c -> scene(c.getSource(), IntegerArgumentType.getInteger(c, "number")))))
-                .then(Commands.literal("next").executes(c -> scene(c.getSource(), Director.lastScene + 1)))
+                        .then(Commands.argument("number", IntegerArgumentType.integer(1, Script.SCENES.length))
+                                .executes(c -> scene(c.getSource(), IntegerArgumentType.getInteger(c, "number"), false))))
+                .then(Commands.literal("next").executes(c -> scene(c.getSource(), Director.lastScene + 1, false)))
                 .then(Commands.literal("reset").executes(c -> {
-                    Director.reset(c.getSource().getPlayerOrException(), true);
+                    Director.reset(c.getSource().getPlayerOrException());
                     return say(c.getSource(), "Set reset ho gaya.");
                 }))
                 .then(Commands.literal("camera")
@@ -47,36 +48,34 @@ public class DoomCommand {
 
     private static int build(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        Director.reset(player, false);
-        // The house goes north of you; you end up just in front of its path
+        Director.reset(player);
+        // The house goes north of you; castle and statue go to its east
         BlockPos origin = player.blockPosition().offset(-8, -1, -14);
         House.Data data = House.data(player.serverLevel());
         data.origin = origin;
-        data.blown = false;
+        data.dirty = false;
+        data.complete = true;
         data.setDirty();
         House.build(player.serverLevel(), origin);
-        return say(source, "Ghar ban gaya aur save ho gaya. Ab: /doom scene 1");
+        return say(source, "Ghar aur mahal ban gaye. Ab: /doom play  ya  /doom scene 1");
     }
 
     private static int save(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        BlockPos origin = House.data(player.serverLevel()).origin;
-        if (origin == null) return fail(source, "Pehle /doom build chalao.");
-        if (Director.isRunning()) return fail(source, "Scene chal raha hai. Pehle /doom reset.");
-        if (House.data(player.serverLevel()).blown) {
-            return fail(source, "Chhat urri hui hai. /doom reset karke phir save karo.");
-        }
-        return House.save(player.serverLevel(), origin)
-                ? say(source, "Ghar save ho gaya.")
+        House.Data data = House.data(player.serverLevel());
+        if (data.origin == null || !data.complete) return fail(source, "Pehle /doom build chalao.");
+        if (Director.isRunning() || data.dirty) return fail(source, "Pehle /doom reset, phir apni tabdeeli karke save karo.");
+        return House.save(player.serverLevel(), data.origin)
+                ? say(source, "Set save ho gaya.")
                 : fail(source, "Save nahi ho saka, latest.log dekho.");
     }
 
-    private static int scene(CommandSourceStack source, int number) throws CommandSyntaxException {
+    private static int scene(CommandSourceStack source, int number, boolean playAll) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        if (number != 1) return fail(source, "Scene " + number + " abhi nahi bana.");
-        BlockPos origin = House.data(player.serverLevel()).origin;
-        if (origin == null) return fail(source, "Pehle /doom build chalao.");
-        Director.scene1(player, origin);
+        if (number > Script.SCENES.length) return fail(source, "Ye aakhri scene tha. /doom reset");
+        House.Data data = House.data(player.serverLevel());
+        if (data.origin == null || !data.complete) return fail(source, "Pehle khali jagah par /doom build chalao.");
+        Director.start(player, number, playAll);
         return 1;
     }
 }

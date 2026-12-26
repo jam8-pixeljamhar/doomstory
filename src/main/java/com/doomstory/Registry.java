@@ -22,13 +22,17 @@ public class Registry {
                     .updateInterval(1)
                     .build("doom"));
 
-    // One sound slot per spoken line of scene 1
+    // One sound slot per spoken line, plus the cake scene music
     static {
-        for (int i = 1; i <= 4; i++) {
-            String name = "voice.s1_line" + i;
-            SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
-                    new ResourceLocation(DoomStory.MODID, name)));
+        for (int s = 0; s < Script.SCENES.length; s++) {
+            for (int i = 0; i < Script.SCENES[s].length; i++) sound("voice.s" + (s + 1) + "_line" + (i + 1));
         }
+        sound("music.emotional");
+    }
+
+    private static void sound(String name) {
+        SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(
+                new ResourceLocation(DoomStory.MODID, name)));
     }
 
     public static void attributes(EntityAttributeCreationEvent event) {

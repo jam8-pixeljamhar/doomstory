@@ -18,7 +18,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** The story villain. Has no AI: the scene director moves him. */
 public class DoomVillain extends Mob implements GeoEntity {
-    public static final int IDLE = 0, FLY = 1, LAND = 2, TALK = 3;
+    public static final int IDLE = 0, FLY = 1, LAND = 2, TALK = 3, POINT = 4, BLAST = 5,
+            FALL = 6, LAUNCHED = 7, WALK = 8;
 
     private static final EntityDataAccessor<Integer> ANIM =
             SynchedEntityData.defineId(DoomVillain.class, EntityDataSerializers.INT);
@@ -27,7 +28,12 @@ public class DoomVillain extends Mob implements GeoEntity {
             RawAnimation.begin().thenLoop("idle"),
             RawAnimation.begin().thenLoop("fly"),
             RawAnimation.begin().thenPlayAndHold("land"),
-            RawAnimation.begin().thenLoop("talk")
+            RawAnimation.begin().thenLoop("talk"),
+            RawAnimation.begin().thenPlayAndHold("point"),
+            RawAnimation.begin().thenPlayAndHold("blast"),
+            RawAnimation.begin().thenLoop("fall"),
+            RawAnimation.begin().thenLoop("launched"),
+            RawAnimation.begin().thenLoop("walk")
     };
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);

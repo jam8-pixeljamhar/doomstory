@@ -30,5 +30,221 @@
     "stream": true
    }
   ]
+ },
+ "voice.s2_line1": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s2_line1",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s2_line2": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s2_line2",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s2_line3": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s2_line3",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s2_line4": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s2_line4",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s2_line5": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s2_line5",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s2_line6": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s2_line6",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line1": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line1",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line2": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line2",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line3": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line3",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line4": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line4",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line5": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line5",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line6": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line6",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s3_line7": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s3_line7",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s4_line1": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s4_line1",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s4_line2": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s4_line2",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s4_line3": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s4_line3",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s4_line4": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s4_line4",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s4_line5": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s4_line5",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s4_line6": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s4_line6",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s5_line1": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s5_line1",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s5_line2": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s5_line2",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s5_line3": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s5_line3",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s5_line4": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s5_line4",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s5_line5": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s5_line5",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s6_line1": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s6_line1",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s6_line2": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s6_line2",
+    "stream": true
+   }
+  ]
+ },
+ "music.emotional": {
+  "sounds": [
+   {
+    "name": "doomstory:music/emotional",
+    "stream": true
+   }
+  ]
  }
 }
