@@ -1,0 +1,34 @@
+{
+ "voice.s1_line1": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s1_line1",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s1_line2": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s1_line2",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s1_line3": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s1_line3",
+    "stream": true
+   }
+  ]
+ },
+ "voice.s1_line4": {
+  "sounds": [
+   {
+    "name": "doomstory:voice/s1_line4",
+    "stream": true
+   }
+  ]
+ }
+}
